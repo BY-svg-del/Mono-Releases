@@ -1,6 +1,7 @@
 {
-  "version": "1.18.3",
+  "version": "1.18.4",
   "publishedAt": "2026-12-11",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.3/Mono-1.18.3-Setup.msi",
-  "notes": "1. 更新安装包改由应用内分段下载, 多镜像测速择优, 进度按字节显示并支持断点续传。\n2. 修复日志控制台管道断开 (EPIPE) 导致主进程退出的问题, 日志通道不可用时不中断主业务。\n3. 补齐发布校验: 资产命名与体量校验, 清单交叉校验, 新增 release:verify 与 release:probe 两个入口。"
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.4/Mono-1.18.4-Setup.msi",
+  "sha256": "d0cc7b1f7fd56a9e83f785db6cc095bd85a7865942018ec3b431bfa2c3e34ab0",
+  "notes": "1. 更新安装包改由应用内分段下载, 多镜像测速择优, 进度按字节显示并支持断点续传与按进展重试。\n2. 下载内核新增源健康表与 sha256 流式校验, 摘要不一致时删除成品并报错。\n3. 修复日志控制台管道断开 (EPIPE) 导致主进程退出的问题, 补齐发布资产校验与下载探测入口。"
 }
