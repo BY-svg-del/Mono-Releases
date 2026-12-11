@@ -1,0 +1,6 @@
+{
+  "version": "1.18.2",
+  "publishedAt": "2026-12-11",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.2/Mono-1.18.2-Setup.msi",
+  "notes": "1. 修复托盘开关重启后显示异常。\n2. 修复源码启动时托盘图标缺失。\n3. 改进未登记 Agent 的 Profile 候选探测。"
+}
