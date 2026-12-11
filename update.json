@@ -1,7 +1,7 @@
 {
-  "version": "1.18.4",
+  "version": "1.18.5",
   "publishedAt": "2026-12-11",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.4/Mono-1.18.4-Setup.msi",
-  "sha256": "d0cc7b1f7fd56a9e83f785db6cc095bd85a7865942018ec3b431bfa2c3e34ab0",
-  "notes": "1. 更新安装包改由应用内分段下载, 多镜像测速择优, 进度按字节显示并支持断点续传与按进展重试。\n2. 下载内核新增源健康表与 sha256 流式校验, 摘要不一致时删除成品并报错。\n3. 修复日志控制台管道断开 (EPIPE) 导致主进程退出的问题, 补齐发布资产校验与下载探测入口。"
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.5/Mono-1.18.5-Setup.msi",
+  "sha256": "0a9da375a716fefea7daa3fb5e275bd4a1051fd74007000aa28d082bcfd6cb5e",
+  "notes": "1. 拓展页 MCP 适配新增 DSH NEXT (desktop:dsh) 的 Cordis Bundle 支持, 与 DSH Desktop 同根映射到 ~/.dsh/profiles/desktop。\n2. MCP 适配弹窗四子页实测通过: 生成器, Profile, 插件生成与插件插入全流程, 24 项断言全部成立, 控制台错误为 0。\n3. 补齐适配 profile 与生成器状态单元测试, 新增 plugin-adapt-flow 全流程测试, 更新 Agent适配架构计划与错误修复记录 32。\n4. E2E 证据基于 1.18.4 构建采集, 1.18.5 仅版本升级。"
 }
