@@ -1,6 +1,6 @@
 {
-  "version": "1.18.2",
+  "version": "1.18.3",
   "publishedAt": "2026-12-11",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.2/Mono-1.18.2-Setup.msi",
-  "notes": "1. 修复托盘开关重启后显示异常。\n2. 修复源码启动时托盘图标缺失。\n3. 改进未登记 Agent 的 Profile 候选探测。"
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.3/Mono-1.18.3-Setup.msi",
+  "notes": "1. 更新安装包改由应用内分段下载, 多镜像测速择优, 进度按字节显示并支持断点续传。\n2. 修复日志控制台管道断开 (EPIPE) 导致主进程退出的问题, 日志通道不可用时不中断主业务。\n3. 补齐发布校验: 资产命名与体量校验, 清单交叉校验, 新增 release:verify 与 release:probe 两个入口。"
 }
