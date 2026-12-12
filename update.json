@@ -1,7 +1,7 @@
 {
-  "version": "1.18.5",
-  "publishedAt": "2026-12-11",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.5/Mono-1.18.5-Setup.msi",
-  "sha256": "0a9da375a716fefea7daa3fb5e275bd4a1051fd74007000aa28d082bcfd6cb5e",
-  "notes": "1. 拓展页 MCP 适配新增 DSH NEXT (desktop:dsh) 的 Cordis Bundle 支持, 与 DSH Desktop 同根映射到 ~/.dsh/profiles/desktop。\n2. MCP 适配弹窗四子页实测通过: 生成器, Profile, 插件生成与插件插入全流程, 24 项断言全部成立, 控制台错误为 0。\n3. 补齐适配 profile 与生成器状态单元测试, 新增 plugin-adapt-flow 全流程测试, 更新 Agent适配架构计划与错误修复记录 32。\n4. E2E 证据基于 1.18.4 构建采集, 1.18.5 仅版本升级。"
+  "version": "1.18.6",
+  "publishedAt": "2026-12-12",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.6/Mono-1.18.6-Setup.msi",
+  "sha256": "f4f842cb8dbfacb58e840888f79e98b1bb7851af790d1c6170c957760cbf2887",
+  "notes": "1. 修复 `zcode` 无扩展名 CLI 不可见: 命令行探测按 shebang 白名单识别无扩展名脚本, 探测目录合并 PATH 与用户 bin, 命中后仍走语义版本剥离.\n2. 修复 `llama-server` 运行时被误判为独立本地模型服务: 运行时与模型同目录 (或上一级唯一 GGUF) 才归宿主, Ollama 证据只计仓库根, 多义时保留独立服务而不吞并.\n3. 新增 `scanner-path-cli` 8 项与 `scanner-model-attribution` 5 项单元测试, 单测 145 项通过; 扫描缓存版本升至 5, 升级后自动重扫.\n4. 真实机扫描 15 项资产, `local-model-service:llamaserver` 不再出现, Ollama 证据为 3 个模型文件 / 2 个仓库.\n5. 安装包命名与下载地址沿用 `Mono-<version>-Setup.msi`, 体量 129,150,976 字节 (123.2 MiB), sha256 `f4f842cb8dbfacb58e840888f79e98b1bb7851af790d1c6170c957760cbf2887`."
 }
