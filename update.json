@@ -1,7 +1,7 @@
 {
-  "version": "1.18.12",
-  "publishedAt": "2026-12-13",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.12/Mono-1.18.12-Setup.msi",
-  "sha256": "ed8e84c6cdb952635e2b7e69dbdb0e8f0a3113bab1558f5697f8b7de96de9f07",
-  "notes": "Mono 1.18.12 源码版本, 本次发布安装包合并 1.18.7 至 1.18.12 的全部改动.\n\n1. 总线页(第八页)为本机 Agent 通信平台: 注册表由资产快照产生并区分桌面端与命令行, 点对点消息与异步任务委派, MCP 八工具, 服务默认不启动且只监听 127.0.0.1 的 37823 端口, 令牌经 safeStorage 加密, 任务默认待批准.\n2. 总线界面收敛: 端口默认只读, 单一按钮在编辑与保存两态切换且无步进; 表头改浅灰底黑字; 四组读数改 2×2 网格且数字等宽对齐; 任务卡只保留批准与取消, 删除创建来源提示句.\n3. MCP 配置片段卡改纵向 flex: 代码块撑满卡片余高, 复制片段按钮贴卡片底部, 消除卡片下半部空白.\n4. MCP 适配收敛为 Agent 能力壳与 MCP 连接两个入口, 能力壳清单升 v1 承载 mcp, skill 与 tool 三通道, 插入子页新增宿主链接状态与一键修复, 修复 Electron 45 下 junction 链接探测失效与移除插件连带清空能力壳目录两处陷阱.\n5. 单元测试 48 个文件 240 项通过; 安装包命名与下载地址沿用 `Mono-<version>-Setup.msi`.\n6. 安装包 129,167,360 字节 (123.2 MiB), sha256 `ed8e84c6cdb952635e2b7e69dbdb0e8f0a3113bab1558f5697f8b7de96de9f07`."
+  "version": "1.18.13",
+  "publishedAt": "2026-12-14",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.13/Mono-1.18.13-Setup.msi",
+  "sha256": "3dbd45be151b2275b56274404e8da8cf83692ad5c9651baa943937d512584cd7",
+  "notes": "Mono 1.18.13 安装包, 覆盖 1.18.12 之后源码改动.\n\n1. 总线页新增 Codex 桌面通道: 会话发现 (读 ~/.codex/sessions, 上限 50 条, 按更新时间降序), queue 投递 (`codex queue --thread`), rollout 回读 (取最后一条 task_complete), 投递成功后镜像一条总线消息, 消息在总线页线程中可见.\n2. MCP 工具扩到 11 个 (新增 `bus_codex_threads`, `bus_codex_send`, `bus_codex_reply`), invoke 通道 18 个加 1 个事件推送; 总线页新增 Codex 桌面通道卡 (会话下拉, 16000 字计数输入, 发送回执与最近回复).\n3. 安全与稳定性: cmd.exe 回退分支先找同目录与 PATH 的 node 直调, 仍回退时拒绝换行与 `& | < > ^ \" %` 并树杀进程, 消除命令注入与换行截断; 投递须解析到 `Queued message <uuid>` 才判成功; rollout 回读改异步 fs 并加 400 条/1500ms 上限; 镜像与投递解耦.\n4. 单元测试 49 个文件 260 项通过; 安装包命名与下载地址沿用 `Mono-<version>-Setup.msi`.\n5. 安装包 129,175,552 字节 (123.2 MiB), sha256 `3dbd45be151b2275b56274404e8da8cf83692ad5c9651baa943937d512584cd7`."
 }
