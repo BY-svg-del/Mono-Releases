@@ -1,7 +1,7 @@
 {
-  "version": "1.18.13",
+  "version": "1.18.18",
   "publishedAt": "2026-12-14",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.13/Mono-1.18.13-Setup.msi",
-  "sha256": "3dbd45be151b2275b56274404e8da8cf83692ad5c9651baa943937d512584cd7",
-  "notes": "Mono 1.18.13 安装包, 覆盖 1.18.12 之后源码改动.\n\n1. 总线页新增 Codex 桌面通道: 会话发现 (读 ~/.codex/sessions, 上限 50 条, 按更新时间降序), queue 投递 (`codex queue --thread`), rollout 回读 (取最后一条 task_complete), 投递成功后镜像一条总线消息, 消息在总线页线程中可见.\n2. MCP 工具扩到 11 个 (新增 `bus_codex_threads`, `bus_codex_send`, `bus_codex_reply`), invoke 通道 18 个加 1 个事件推送; 总线页新增 Codex 桌面通道卡 (会话下拉, 16000 字计数输入, 发送回执与最近回复).\n3. 安全与稳定性: cmd.exe 回退分支先找同目录与 PATH 的 node 直调, 仍回退时拒绝换行与 `& | < > ^ \" %` 并树杀进程, 消除命令注入与换行截断; 投递须解析到 `Queued message <uuid>` 才判成功; rollout 回读改异步 fs 并加 400 条/1500ms 上限; 镜像与投递解耦.\n4. 单元测试 49 个文件 260 项通过; 安装包命名与下载地址沿用 `Mono-<version>-Setup.msi`.\n5. 安装包 129,175,552 字节 (123.2 MiB), sha256 `3dbd45be151b2275b56274404e8da8cf83692ad5c9651baa943937d512584cd7`."
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.18/Mono-1.18.18-Setup.msi",
+  "sha256": "2f17c694287c5c2a2a7bd2b020a87e39977d4dee900b3ebfa293b2f0a44c3b64",
+  "notes": "Mono 1.18.18 安装包, 覆盖 1.18.17 之后源码改动.\n\n1. 总线页消息记录筛选项按侧收窄: 发送方下拉只列消息来源端出现过的 Agent 与会话, 接收方下拉只列消息去向端出现过的 Agent 与会话, 不再并入注册表与全量会话.\n2. 发送方与接收方两个下拉面板内, Agent 与 会话两分组由上下排列改为左右并列, 窄宽时保持两列.\n3. 新增 `tests/bus-message-filter.test.ts` 5 个用例, 全量 53 个文件 321 个用例通过; typecheck 与 build 均退出码 0; 仅改渲染层筛选与样式, 未改 IPC 与总线内核."
 }
