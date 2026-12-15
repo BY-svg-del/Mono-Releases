@@ -1,7 +1,7 @@
 {
-  "version": "1.18.18",
-  "publishedAt": "2026-12-14",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.18/Mono-1.18.18-Setup.msi",
-  "sha256": "2f17c694287c5c2a2a7bd2b020a87e39977d4dee900b3ebfa293b2f0a44c3b64",
-  "notes": "Mono 1.18.18 安装包, 覆盖 1.18.17 之后源码改动.\n\n1. 总线页消息记录筛选项按侧收窄: 发送方下拉只列消息来源端出现过的 Agent 与会话, 接收方下拉只列消息去向端出现过的 Agent 与会话, 不再并入注册表与全量会话.\n2. 发送方与接收方两个下拉面板内, Agent 与 会话两分组由上下排列改为左右并列, 窄宽时保持两列.\n3. 新增 `tests/bus-message-filter.test.ts` 5 个用例, 全量 53 个文件 321 个用例通过; typecheck 与 build 均退出码 0; 仅改渲染层筛选与样式, 未改 IPC 与总线内核."
+  "version": "1.18.19",
+  "publishedAt": "2026-12-16",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.19/Mono-1.18.19-Setup.msi",
+  "sha256": "7e076ffe921d6abb785f1b3d25675ecb124b2da3d8c1d5c1572b5203962803ae",
+  "notes": "Mono 1.18.19 安装包, 覆盖 1.18.18 之后源码改动.\n\n1. 总线支持双向自动回复: `BUS_SESSION_TRANSPORTS` 扩为 `inbox`, `codex` 与 `opencode`; 新增 OpenCode 传输, 复用本机 OpenCode 2.4.4 的 `run --session --format json` 与 `session export`, `ReplyPump` 对 Codex 与 OpenCode 的正常最终答复自动回收为 `pending` 的 `result` 记录并写回原发送会话, `replyTo` 指向原消息, 收发方与会话对调, 沿用原线程, `taskId` 与 `transport`.\n2. 总线回复边界: Codex 观察超时保持原消息 `sent`, OpenCode 缺失 CLI 或运行/导出失败, 超时与原位记 `failed`; 仅主进程释放时中止观察与 OpenCode 子进程; `inbox` 回复只经显式 `bus_send` 或 CLI.\n3. 能力包升为 Mono 工作协议: `README.md`, `SKILL.md` 与 `bin/dsh-bus.mjs` 升至 1.2.0, 四件套不变且 `mcp.json` 不变; 总线记录页支持 OpenCode 传输胶囊与 `结果` 类型.\n4. 验证: typecheck 与 build 退出码 0; 全量 55 个文件 353 个用例通过; Codex 与 OpenCode 2.4.4 真实双向回复已验收并写入总线记录."
 }
