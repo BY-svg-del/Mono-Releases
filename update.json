@@ -1,7 +1,7 @@
 {
-  "version": "1.18.19",
+  "version": "1.18.20",
   "publishedAt": "2026-12-16",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.19/Mono-1.18.19-Setup.msi",
-  "sha256": "7e076ffe921d6abb785f1b3d25675ecb124b2da3d8c1d5c1572b5203962803ae",
-  "notes": "Mono 1.18.19 安装包, 覆盖 1.18.18 之后源码改动.\n\n1. 总线支持双向自动回复: `BUS_SESSION_TRANSPORTS` 扩为 `inbox`, `codex` 与 `opencode`; 新增 OpenCode 传输, 复用本机 OpenCode 2.4.4 的 `run --session --format json` 与 `session export`, `ReplyPump` 对 Codex 与 OpenCode 的正常最终答复自动回收为 `pending` 的 `result` 记录并写回原发送会话, `replyTo` 指向原消息, 收发方与会话对调, 沿用原线程, `taskId` 与 `transport`.\n2. 总线回复边界: Codex 观察超时保持原消息 `sent`, OpenCode 缺失 CLI 或运行/导出失败, 超时与原位记 `failed`; 仅主进程释放时中止观察与 OpenCode 子进程; `inbox` 回复只经显式 `bus_send` 或 CLI.\n3. 能力包升为 Mono 工作协议: `README.md`, `SKILL.md` 与 `bin/dsh-bus.mjs` 升至 1.2.0, 四件套不变且 `mcp.json` 不变; 总线记录页支持 OpenCode 传输胶囊与 `结果` 类型.\n4. 验证: typecheck 与 build 退出码 0; 全量 55 个文件 353 个用例通过; Codex 与 OpenCode 2.4.4 真实双向回复已验收并写入总线记录."
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.20/Mono-1.18.20-Setup.msi",
+  "sha256": "9a11dfa00a4c70a9a78ad543613719c4ddf88ecbcb58ecf15852aa5972a65ff8",
+  "notes": "Mono 1.18.20 安装包, 覆盖 1.18.19 之后源码改动.\n\n1. OpenCode 空白能力壳: OpenCode Desktop 使用宿主原生 V2 骨架, 仅生成 `package.json`, 零 import 的 `index.ts` 与 `capabilities.json`, 不再把 V1 适配器缺失误判为不支持.\n2. Codex 空白能力壳: Codex 使用原生 `.codex-plugin/plugin.json`, `capabilities.json` 与 `README.md`, 保留旧 `generatePlugin('codex')` 与 DSH Cordis 行为.\n3. 原生壳只读边界: 界面与主进程对 DSH 槽写入, 宿主链接, 插入, 备份还原等写前拒绝; 旧版 MCP 配置读写同时核对调用标签与 Mono 原始归属, 伪装标签, 路径别名, 混入旧补丁及被隐藏的原生记录均零写入拒绝.\n4. 验证与边界: typecheck 与 build 退出码 0; 全量 57 个文件 394 个用例通过; OpenCode 与 Codex 成品均获真实总线答复并显式确认. 答复仅作只读静态内容确认, 未在宿主安装, 启用或实际加载插件; 真实装载, 热重载与完整宿主校验链尚未实测."
 }
