@@ -1,7 +1,7 @@
 {
-  "version": "1.18.20",
-  "publishedAt": "2026-12-16",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.20/Mono-1.18.20-Setup.msi",
-  "sha256": "9a11dfa00a4c70a9a78ad543613719c4ddf88ecbcb58ecf15852aa5972a65ff8",
-  "notes": "Mono 1.18.20 安装包, 覆盖 1.18.19 之后源码改动.\n\n1. OpenCode 空白能力壳: OpenCode Desktop 使用宿主原生 V2 骨架, 仅生成 `package.json`, 零 import 的 `index.ts` 与 `capabilities.json`, 不再把 V1 适配器缺失误判为不支持.\n2. Codex 空白能力壳: Codex 使用原生 `.codex-plugin/plugin.json`, `capabilities.json` 与 `README.md`, 保留旧 `generatePlugin('codex')` 与 DSH Cordis 行为.\n3. 原生壳只读边界: 界面与主进程对 DSH 槽写入, 宿主链接, 插入, 备份还原等写前拒绝; 旧版 MCP 配置读写同时核对调用标签与 Mono 原始归属, 伪装标签, 路径别名, 混入旧补丁及被隐藏的原生记录均零写入拒绝.\n4. 验证与边界: typecheck 与 build 退出码 0; 全量 57 个文件 394 个用例通过; OpenCode 与 Codex 成品均获真实总线答复并显式确认. 答复仅作只读静态内容确认, 未在宿主安装, 启用或实际加载插件; 真实装载, 热重载与完整宿主校验链尚未实测."
+  "version": "1.18.21",
+  "publishedAt": "2026-12-17",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.21/Mono-1.18.21-Setup.msi",
+  "sha256": "2c451b08348c2731a8082d8df388d4bbb18d5927d5b87bffbcd737bf5108e324",
+  "notes": "Mono 1.18.21 安装包, 覆盖 1.18.20 之后源码改动.\n\n1. 自动更新交接: 下载完成后等待同一应用 pid 的持久回执与日志, 确认安装器已启动后才退出; 识别 msiexec 退出码与安装后版本, 失败或超时不重启旧版, 回执与日志保留供下次启动回读, 退出码 3010 识别为需要重启.\n2. 总线消息记录: 标题后新增说明按钮, 逐项解释消息类型 text/task/result 与投递状态 pending/sent/acknowledged/failed; 筛选结果固定每页 10 条并支持上一页/页码/下一页.\n3. CLI 隔离能力壳: 仅在本机只读探测到可用 CLI 时列出 CLI 组. OpenCode 只接受桌面随附 CLI 2.4.4 的 V2 本地插件, PATH 上的 V1 不列入; Codex 取 PATH 上 0.160.0 及以上, 已隔离实测 0.160.0 与 0.178.0. CLI 只生成隔离壳目录, 不安装不写宿主配置, 插入, 宿主链接, 槽写入与备份还原写前拒绝.\n4. 验证与边界: 类型检查, 构建退出码 0; 全量单元测试 60 个文件 433 个用例通过. 未执行真实 MSI 覆盖安装, 未实际运行交接脚本调用 msiexec 或验证 3010 系统重启; OpenCode 桌面 GUI 装载与其他未测版本未验证."
 }
