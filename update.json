@@ -1,7 +1,7 @@
 {
-  "version": "1.18.22",
-  "publishedAt": "2026-12-17",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.22/Mono-1.18.22-Setup.msi",
-  "sha256": "a90b32f18805a3fb04ca7f240e31c094b0d37e9b4536fa7f7e8659e270a54a90",
-  "notes": "Mono 1.18.22 安装包, 覆盖 1.18.21 之后源码改动.\n\n1. ZCode 原生空白能力壳: 新增独立 `desktop:zcode` profile, 生成官方 `.zcode-plugin/plugin.json`, `capabilities.json` 与 `README.md`; 只读探测 `~/.zcode/cli/plugins/cache`, `~/.zcode/cli/plugins/marketplaces` 与 `~/.zcode/plugin-workspace`, 不写宿主配置. 隔离生成含一个技能与两个 MCP 包的壳经官方 `zcode.cjs plugins validate` 输出 `Plugin manifest is valid`.\n2. 能力壳槽页与完整包投递: tool, skill 与 MCP 槽各提供打开目录, 固定指向插件根下 `tools`, `skills` 与 `mcp`; 只创建选中的合法槽目录, 拒绝符号链接与文件越界. DSH 与 OpenCode 生成壳重载后运行时扫描完整包; Codex 与 ZCode 的技能与 MCP 在重新生成时静态声明, 工具在两者仅暂存; 清空通道后重新生成会移除对应旧声明.\n3. 验证与边界: 类型检查退出码 0, 全量单元测试 62 个文件 460 个用例通过, 构建退出码 0; 打包后目录版在独立数据目录执行 `--self-check --no-sandbox --data-dir=<dir>`, 退出码 0, version 为 1.18.22, health.state 为 ok, 四项检查均为 ok. 未执行真实 MSI 覆盖安装, 未实际安装或装载到 DSH, OpenCode, Codex 或 ZCode 宿主; DSH 与 OpenCode 运行时扫描只经隔离 mock ctx 验证, ZCode 只经官方清单校验, OpenCode 2.4.4 纯字符串 SkillInfo 的接受度未实测."
+  "version": "1.18.23",
+  "publishedAt": "2026-12-20",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.23/Mono-1.18.23-Setup.msi",
+  "sha256": "32a0f40946aa53a3deaec2ddb71b97cab32dfa63ab8a00b2288bc38fdd7dfb5b",
+  "notes": "Mono 1.18.23 安装包, 覆盖 1.18.22 之后源码改动.\n\n1. SSH 持久化: SSH 页新增默认关闭的 SSH 持久化开关; 开启后正常退出或更新仅释放主进程, 独立工作进程保留监听与已有会话, 新主进程可核对归属并接管; 显式点击停止仍彻底终止全部会话树, 并保留持久化偏好. 首次启用复制独立运行副本, 复用前逐文件校验体量与 SHA-256, 启动失败强制重建后重试一次; 主进程仅在收到工作进程控制结果时回显成功, 失败时显示错误, 编辑态切换开关不覆盖未保存表单.\n2. 进程清理: 工作进程按连接登记会话树, 客户端断开或显式停止时以 taskkill /T /F 清理根进程与所有子孙进程; 仅归属核对明确时终止进程.\n3. 验证与边界: 类型检查退出码 0, 全量单元测试 64 个文件 473 个用例通过, 构建退出码 0; 打包目录版在独立数据目录执行 --self-check --no-sandbox --data-dir=<dir>, 退出码 0, version 为 1.18.23, health.state 为 ok, 四项检查均为 ok. 修复前隔离真实 Electron 探针 27 项界面检查通过, 修复后以真实 Electron 控制器探针与独立工作进程进程树探针验证, 未重跑界面点击; 未执行真实 MSI 覆盖安装或远程更新中断场景实测."
 }
