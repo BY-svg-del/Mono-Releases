@@ -1,7 +1,7 @@
 {
-  "version": "1.18.23",
-  "publishedAt": "2026-12-20",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.23/Mono-1.18.23-Setup.msi",
-  "sha256": "32a0f40946aa53a3deaec2ddb71b97cab32dfa63ab8a00b2288bc38fdd7dfb5b",
-  "notes": "Mono 1.18.23 安装包, 覆盖 1.18.22 之后源码改动.\n\n1. SSH 持久化: SSH 页新增默认关闭的 SSH 持久化开关; 开启后正常退出或更新仅释放主进程, 独立工作进程保留监听与已有会话, 新主进程可核对归属并接管; 显式点击停止仍彻底终止全部会话树, 并保留持久化偏好. 首次启动 SSH 托管工作进程时复制独立运行副本, 复用前逐文件校验体量与 SHA-256, 启动失败强制重建后重试一次; 主进程仅在收到工作进程控制结果时回显成功, 失败时显示错误, 编辑态切换开关不覆盖未保存表单.\n2. 进程清理: 工作进程按连接登记会话树, 客户端断开或显式停止时以 taskkill /T /F 清理根进程与所有子孙进程; 仅归属核对明确时终止进程.\n3. 验证与边界: 类型检查退出码 0, 全量单元测试 64 个文件 473 个用例通过, 构建退出码 0; 打包目录版在独立数据目录执行 --self-check --no-sandbox --data-dir=<dir>, 退出码 0, version 为 1.18.23, health.state 为 ok, 四项检查均为 ok. 修复前隔离真实 Electron 探针 27 项界面检查通过, 修复后以真实 Electron 控制器探针与独立工作进程进程树探针验证, 未重跑界面点击; 未执行真实 MSI 覆盖安装或远程更新中断场景实测."
+  "version": "1.18.24",
+  "publishedAt": "2026-12-21",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.24/Mono-1.18.24-Setup.msi",
+  "sha256": "3370db3e76158ea9ebbb138171cde7f91fc2abc374df60534f119463d367c567",
+  "notes": "Mono 1.18.24 安装包, 覆盖 1.18.23 之后源码改动.\n\n1. 自动更新安装交接修复: 交接脚本改以 UTF-8 BOM 写出, 修复 PowerShell 5.1 按本地代码页解析导致安装进程提前退出与报错弹窗; 交接日志 install-update.log 与 msiexec 详细日志 install-update-msi.log 分离, 回执新增可选 msiLogPath 并兼容旧回执, 失败提示同时给出两类日志位置.\n2. SSH 布局调整: SSH 持久化开关移至编辑/保存与启动/停止按钮之间, WSL 更新按钮仍在最右侧, 原有状态, 禁用, 加载与点击绑定保持不变.\n3. 结构优化: 更新交接实现拆为脚本, 回执与启动模块, handoff.ts 收敛为统一导出入口并集中日志位置提示; 清零引用后删除冗余转发文件 core/update/artifact.ts, 调用方改用 shared/updateLink. 另为 tests/ssh-runtime.test.ts 三个真实文件复制/重建用例声明 60 秒局部显式超时, 不改变断言与产品逻辑.\n4. 验证与边界: 类型检查退出码 0, 全量单元测试 65 个文件 481 个用例通过 (含真实 Windows PowerShell 5.1 缺失安装包回执与 SSH 布局契约), 构建与 MSI 打包退出码 0; 目录版在独立数据目录执行 --self-check --no-sandbox --data-dir=<dir>, 退出码 0, version 为 1.18.24, health.state 为 ok, 四项检查均为 ok. 已发布 1.18.23 首次自动升级仍由旧版生成无 BOM 脚本, 需手动安装一次 1.18.24 后再由该版本发起更新; 真实 MSI 覆盖安装, 打包态自动更新与 3010 重启流程未实测."
 }
