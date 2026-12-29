@@ -1,7 +1,7 @@
 {
-  "version": "1.18.27",
-  "publishedAt": "2026-12-22",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.27/Mono-1.18.27-Setup.msi",
-  "sha256": "8489a74851bec9996429862a4625c4b554d82b438a05a77827dcc92b838154c5",
-  "notes": "Mono 1.18.27 小版本更新, 调整首页本地模型的离线提示文案.\n\n1. Ollama 服务离线时, 目录总提示改为 \"Ollama 服务处于离线\", 不再说明模型清单来自只读目录; 离线模型行不再重复显示 \"Ollama 服务当前不可用，模型只读\".\n2. 离线时启动或卸载模型请求失败, 分别提示 \"Ollama 服务处于离线，未启动模型\" 与 \"Ollama 服务处于离线，未卸载模型\"; 状态读取失败时卸载提示改为未卸载模型, 不再称模型只读.\n3. 保留在线但归属未核验时的只读提示, 以及独立 GGUF 文件只读且不提供卸载的说明; 本轮不改变模型发现, 启动, 停止或卸载逻辑.\n\n验证: typecheck, 75 个文件 702 个用例, build, package:dir 与 package:win 均通过; 1.18.27 目录版独立数据目录自检退出码 0, health.state 与四项检查均为 ok; 未实测真实 Electron GUI 点击或真实 MSI 覆盖安装."
+  "version": "1.18.28",
+  "publishedAt": "2026-12-29",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.28/Mono-1.18.28-Setup.msi",
+  "sha256": "b1449abd36b5392f89ae55242a5cffd493a9fa30a91f3216d6a98e18e724e8c3",
+  "notes": "Mono 1.18.28 小版本更新, 完善总线消息机制并修复桌面 Codex 识别.\n\n1. 桌面 Codex 不再因深层插件入口误判而从总线注册表消失: 启动入口改为按层选取主程序, 注册表过滤给出可读诊断原因.\n2. 总线消息新增派发与执行双状态, 回程按原发送会话通道重解析且只自动派发一次, 按 replyTo 去重; OpenCode 同会话串行执行, Codex 基线读取失败按 2 秒与 10 秒重试, bus_send 支持幂等键, 服务重启后在途已受理消息标为未确认待人工处理.\n3. 会话注册表新增 Agent 筛选与每页 5 条分页, 分页黑色块圆角收敛; 消息详情显示派发与执行状态.\n4. 包含今日其余工作区更新: 调度与工作流, 桌面控制, 本地模型管理, 更新交接与 MSI 安装目录选择.\n\n验证: typecheck, 全量单测 81 个文件中 79 个通过、733 个用例通过 (6 个跳过), build, package:dir 与 package:win 均通过; 1.18.28 目录版独立数据目录自检退出码 0, health.state 与四项检查均为 ok; 未实测真实 MSI 覆盖安装与打包态自动更新, 双向桌面会话真实联调待专用会话执行.\n"
 }
