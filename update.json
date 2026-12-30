@@ -1,7 +1,7 @@
 {
-  "version": "1.18.29",
-  "publishedAt": "2026-12-29",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.29/Mono-1.18.29-Setup.msi",
-  "sha256": "dfff78e68d8afa4d9527e6e57d9ec66e4af27a24ebdf42828e8cabca1b22da85",
-  "notes": "Mono 1.18.29 小版本更新, 完善总线专用通道投递语义并完成双向唤醒联调.\n\n1. 桌面启动入口按层选取主程序, 注册表过滤给出可读诊断原因, 桌面 Codex 不再因深层插件入口误判从总线注册表消失.\n2. 消息派发与执行双状态分离: Codex 先落盘后派发, 受理不等于运行; 回程按原发送会话通道重解析且只自动派发一次, 按 replyTo 去重; OpenCode 同会话串行执行; 自动投递总开关关闭时首发与回程均不启动客户端; 服务重启后在途已受理消息标为未确认, 注销时取消未派发排队并留存回程结果.\n3. 会话注册表新增自动唤醒列与无副作用通道检查, CLI 注册对已识别的 Codex 与 OpenCode 宿主预选专用通道.\n4. 双向联调: OpenCode 到 Codex 三轮自动回程均含对方窗口标记; Codex 到 OpenCode 首轮自动回程并经 Codex 窗口确认, 后两轮已受理排队待会话空闲完成. 详见 Program/Mono专用通道联调报告.md.\n\n验证: typecheck, 全量单测 81 个文件中 79 个通过、742 个用例通过 (6 个跳过), build, package:dir 与 package:win 均通过; 1.18.29 目录版独立数据目录自检退出码 0, health.state 与四项检查均为 ok; 未实测真实 MSI 覆盖安装与打包态自动更新.\n"
+  "version": "1.18.30",
+  "publishedAt": "2026-12-30",
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.18.30/Mono-1.18.30-Setup.msi",
+  "sha256": "92d9b0b0c34377675734f4ed845ed22db1e96e3139184df53749a9db85e59713",
+  "notes": "Mono 1.18.30 新增独立聊天室，并统一了本机 Ollama 的启停操作。\n\n- 在「总线 → 聊天室」创建房间，邀请已注册的 AI 会话。点击「独立窗口」可单独查看群聊、成员状态、公开进度和任务结果。主窗与独立窗口实时同步，重启后保留记录。\n- 普通发言和定向通知不会唤醒 AI。需要执行任务时，选择「发起请求」并指定成员。原有私信不会自动进入房间。\n- 首页可停止由其他应用或终端启动的本机 Ollama。停止前会核验服务身份，无法确认时不会终止进程。\n\n本次在隔离环境中用两个模拟 AI 验证了聊天室收发与同步。真实 Codex 和 OpenCode 桌面会话的聊天室自动唤醒仍待验证。"
 }
