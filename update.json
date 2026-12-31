@@ -1,7 +1,7 @@
 {
-  "version": "1.19.4",
+  "version": "1.19.5",
   "publishedAt": "2026-12-31",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.19.4/Mono-1.19.4-Setup.msi",
-  "sha256": "ffd877e39a494475bd4bcfd10897e2965cf68dc48138687dab78c55a9bb5c251",
-  "notes": "Mono 1.19.4 完善生图组件接入与音频配置细节。安装包为 `Mono-1.19.4-Setup.msi`（129,478,656 字节），覆盖安装即可升级。\n\n1. 生图组件：去除原有的本地清单模拟安装流程；缺少组件时，弹窗提供 ComfyUI 官方 Windows 便携版下载页面入口（经系统浏览器打开，应用不自动下载或解压），下载解压后选择已有目录即可登记使用；缺程序目录与缺模型权重分开提示，权重请放入所选目录的 models/checkpoints。\n2. 音频：环境缺失时提供 Python 官方下载入口；转写模型仍可按需下载并逐文件校验，模型目录可独立选择，配置弹窗保持紧凑三段布局。\n3. 其他：内部会话与索引数据保持兼容，升级后原有对话与索引数据不变。\n\n升级说明：旧 KS 数据不导入，Mono 从空库起步；已装的 ComfyUI 与已缓存的 Whisper 模型会被按实际位置自动发现。真实 Whisper 转写与真实 ComfyUI 生成未在本版实测。"
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.19.5/Mono-1.19.5-Setup.msi",
+  "sha256": "96579700c93e89d9063b7b29c8fa1909310700e8eb9afaa354fd1cc29050b40c",
+  "notes": "Mono 1.19.5 完善拓展页能力壳与 MCP 连接。安装包为 `Mono-1.19.5-Setup.msi`（129,478,656 字节），覆盖安装即可升级。\n\n1. 拓展页：移除独立 Tool 类别与可见 Tool 槽，Agent 工具按 Skill 理解；Skill 目录编辑与顶栏 Agent 能力壳、MCP 连接两个入口保持不变，底层 tool 通道协议与旧 toolDir 配置保留兼容，不自动删除或改名既有文件。\n2. 能力壳 CLI 识别：改为目录驱动的异步探测与 30 秒缓存去重，不再只识别两个 CLI，按原生可用与仅识别分级展示原因；新增 Claude Code 原生插件壳（.claude-plugin/plugin.json），Codex 支持桌面随附来源，OpenCode 保留随附 V2 门槛；仅识别 CLI 不生成能力壳。\n3. MCP 连接：纳入原生可用的 Claude Code、Codex 与 OpenCode CLI 只读边界，仅识别 CLI 不进入候选；Claude 插件壳重新生成时可将 mcp 槽完整包合并到插件根 .mcp.json。\n4. 验证与边界：全量 85 文件 869 用例通过，隔离 UI 布局探针 17 项通过；既有对话、索引、音频与生图数据保持兼容；真实宿主安装会话与未安装的 CodeBuddy、QoderCN、Reasonix 仍待后续复测。"
 }
