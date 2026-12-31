@@ -1,7 +1,7 @@
 {
-  "version": "1.19.5",
+  "version": "1.19.6",
   "publishedAt": "2026-12-31",
-  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.19.5/Mono-1.19.5-Setup.msi",
-  "sha256": "96579700c93e89d9063b7b29c8fa1909310700e8eb9afaa354fd1cc29050b40c",
-  "notes": "Mono 1.19.5 完善拓展页能力壳与 MCP 连接。安装包为 `Mono-1.19.5-Setup.msi`（129,478,656 字节），覆盖安装即可升级。\n\n1. 拓展页：移除独立 Tool 类别与可见 Tool 槽，Agent 工具按 Skill 理解；Skill 目录编辑与顶栏 Agent 能力壳、MCP 连接两个入口保持不变，底层 tool 通道协议与旧 toolDir 配置保留兼容，不自动删除或改名既有文件。\n2. 能力壳 CLI 识别：改为目录驱动的异步探测与 30 秒缓存去重，不再只识别两个 CLI，按原生可用与仅识别分级展示原因；新增 Claude Code 原生插件壳（.claude-plugin/plugin.json），Codex 支持桌面随附来源，OpenCode 保留随附 V2 门槛；仅识别 CLI 不生成能力壳。\n3. MCP 连接：纳入原生可用的 Claude Code、Codex 与 OpenCode CLI 只读边界，仅识别 CLI 不进入候选；Claude 插件壳重新生成时可将 mcp 槽完整包合并到插件根 .mcp.json。\n4. 验证与边界：全量 85 文件 869 用例通过，隔离 UI 布局探针 17 项通过；既有对话、索引、音频与生图数据保持兼容；真实宿主安装会话与未安装的 CodeBuddy、QoderCN、Reasonix 仍待后续复测。"
+  "downloadUrl": "https://github.com/BY-svg-del/Mono-Releases/releases/download/v1.19.6/Mono-1.19.6-Setup.msi",
+  "sha256": "436b124b199f6e12b06c079d8deab2b7a24529d795e6ec5133848963728c3e66",
+  "notes": "Mono 1.19.6 完善拓展页 Agent 适配与桌面 MCP 控件控制。安装包为 `Mono-1.19.6-Setup.msi`（129,503,232 字节），覆盖安装即可升级。\n\n1. 拓展页统一适配：按资产快照收敛为四 CLI 与四桌面端并按运行形态区分；新增 DSH CLI 隔离 Cordis 壳，桌面 DSH 直接插入链路保持；原生只读宿主支持隔离配置。\n2. 原生 MCP 托管配置：按资产 ID 固定目录应用，内容不变不重写不滚动版本，内部仅保留上一成功版供回滚；路径白名单与符号链接/联接校验，失败恢复原有效配置；入口改为应用配置。\n3. 桌面 MCP 控件工具：新增控件树、读取、设置值、触发与核验五项工具（共 17 项）；UIA 与 Win32 安全控件分立，PID/句柄/控件进程复核，敏感与未知控件不返回 Name 或值，审计脱敏；沿用权限令牌、锁屏拒绝与前台限制，不降级全局键鼠。\n4. 桌面页：移除工具清单卡片与常驻预览，本机与远程控制卡各保留最右侧屏幕预览按钮，共用按需弹窗、手动刷新与关闭离页释放，默认不截图不自动启服务。\n5. 验证与边界：类型检查、全量单测 89 文件通过（3 跳过）与 906 用例通过（8 跳过）、构建、目录版独立数据目录自检 1.19.6 与 MSI 打包通过；隔离桌面页对齐、预览生命周期与真实 MCP/helper 自建窗口五工具及拒绝路径通过；未执行真实 MSI 覆盖安装，未触碰真实宿主、用户窗口或外部配置。"
 }
